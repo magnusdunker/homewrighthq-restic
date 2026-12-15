@@ -1,0 +1,43 @@
+{
+  "title": "Restic",
+  "steps": {
+    "user": { "title": "Restic", "description": "Keep HomewrightHQ's backups in a Restic repository, or run a Restic server here that other computers back up to." },
+    "repository": {
+      "title": "Restic repository",
+      "description": "The repository in Restic's notation:\n- rest:https://user:password@host:8000/name for a rest-server (also another HomewrightHQ)\n- s3:https://host/bucket/path for S3-compatible storage (AWS, Backblaze B2, Cloudflare R2, MinIO), with the access key below\n\nsftp: and rclone: are not supported: they need programs a plugin may not start. Each backup becomes a snapshot tagged homewright. Keep the password somewhere else: without it the backups cannot be read."
+    },
+    "server": {
+      "title": "Restic server",
+      "description": "Other computers back up here with restic -r rest:http://user:password@this-machine:port/name init. Each name is its own repository. The repositories are kept in the integration's folder and are not part of HomewrightHQ's own backups. The connection is plain HTTP: use it on your own network."
+    },
+    "options": { "title": "Restic" }
+  },
+  "fields": {
+    "kind": "What do you want to set up?",
+    "repository": "Repository",
+    "password": "Password",
+    "access_key_id": "Access key ID (s3:)",
+    "secret_access_key": "Secret access key (s3:)",
+    "region": "Region (s3:)",
+    "create": "Create the repository if there is none",
+    "port": "Port",
+    "username": "User name",
+    "append_only": "Append-only"
+  },
+  "hints": {
+    "region": "us-east-1 when left empty; auto for Cloudflare R2",
+    "append_only": "Clients cannot delete snapshots. This protects against ransomware, but forget and prune can then not be run from them."
+  },
+  "values": { "kind": { "repository": "Back up HomewrightHQ to a Restic repository", "server": "A Restic server on this machine for other computers" } },
+  "errors": {
+    "wrong_password": "The password does not open the repository",
+    "not_initialized": "There is no repository there. Turn on \"Create the repository\".",
+    "unsupported": "This kind of repository is not supported: {error}",
+    "cannot_connect": "Could not reach the repository: {error}",
+    "port_range": "Pick a port between 1024 and 65535",
+    "port_in_use": "Another program uses that port",
+    "username": "Enter a user name without a colon",
+    "password_short": "The password must be at least 8 characters"
+  },
+  "abort": { "already_configured": "This is already set up." }
+}

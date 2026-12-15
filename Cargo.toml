@@ -1,0 +1,26 @@
+[package]
+name = "homewright-restic"
+version = "0.1.0"
+edition = "2021"
+description = "HomewrightHQ custom integration: Restic repositories as backup locations, and a Restic REST server on the HomewrightHQ machine"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[[bin]]
+name = "plugin"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+rustic_core = "0.14"
+rustic_backend = { version = "0.8", default-features = false, features = ["rest", "opendal"] }
+tiny_http = "0.12"
+base64 = "0.22"
+sha2 = "0.10"
+log = "0.4"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

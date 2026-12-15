@@ -1,0 +1,43 @@
+{
+  "title": "Restic",
+  "steps": {
+    "user": { "title": "Restic", "description": "Gem HomewrightHQ's backups i et Restic-repository, eller kør en Restic-server her, som andre computere tager backup til." },
+    "repository": {
+      "title": "Restic-repository",
+      "description": "Repositoryet skrevet som i Restic:\n- rest:https://bruger:kode@vaert:8000/navn til en rest-server (også en anden HomewrightHQ)\n- s3:https://vaert/bucket/sti til S3-kompatibel lagring (AWS, Backblaze B2, Cloudflare R2, MinIO), med adgangsnøglen herunder\n\nsftp: og rclone: virker ikke, fordi de kræver programmer, som et plugin ikke må starte. Hver backup bliver et snapshot med mærket homewright. Gem adgangskoden et andet sted: uden den kan backupperne ikke læses."
+    },
+    "server": {
+      "title": "Restic-server",
+      "description": "Andre computere tager backup hertil med restic -r rest:http://bruger:kode@denne-maskine:port/navn init. Hvert navn er sit eget repository. Repositories gemmes i integrationens mappe og kommer ikke med i HomewrightHQ's egne backups. Forbindelsen er almindelig HTTP, så brug den på dit eget netværk."
+    },
+    "options": { "title": "Restic" }
+  },
+  "fields": {
+    "kind": "Hvad skal sættes op?",
+    "repository": "Repository",
+    "password": "Adgangskode",
+    "access_key_id": "Access key ID (s3:)",
+    "secret_access_key": "Secret access key (s3:)",
+    "region": "Region (s3:)",
+    "create": "Opret repositoryet, hvis det ikke findes",
+    "port": "Port",
+    "username": "Brugernavn",
+    "append_only": "Kun tilføjelser (append-only)"
+  },
+  "hints": {
+    "region": "us-east-1, hvis feltet er tomt; auto til Cloudflare R2",
+    "append_only": "Klienter kan ikke slette snapshots. Det beskytter mod ransomware, men så kan forget og prune ikke køres fra dem."
+  },
+  "values": { "kind": { "repository": "Tag backup af HomewrightHQ til et Restic-repository", "server": "En Restic-server på denne maskine til andre computere" } },
+  "errors": {
+    "wrong_password": "Adgangskoden åbner ikke repositoryet",
+    "not_initialized": "Der er intet repository dér. Slå »Opret repositoryet« til.",
+    "unsupported": "Den slags repository understøttes ikke: {error}",
+    "cannot_connect": "Kunne ikke nå repositoryet: {error}",
+    "port_range": "Vælg en port mellem 1024 og 65535",
+    "port_in_use": "Et andet program bruger den port",
+    "username": "Skriv et brugernavn uden kolon",
+    "password_short": "Adgangskoden skal være mindst 8 tegn"
+  },
+  "abort": { "already_configured": "Det er allerede sat op." }
+}
